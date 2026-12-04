@@ -47,7 +47,7 @@ source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Optional tools that unlock more checks: `exiftool`, `dig`, and the `phonenumbers` Python package.
+Optional system tools that unlock more checks: `exiftool` and `dig`.
 
 ## Usage
 

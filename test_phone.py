@@ -51,10 +51,10 @@ async def test_all():
     print_header("TEST 1: _parse_phone() — Number Parsing (LOCAL, no network)")
 
     test_numbers = [
-        ("+201012345678", "Egyptian with +"),
-        ("01012345678", "Egyptian local (no prefix)"),
-        ("00201012345678", "Egyptian with 00"),
-        ("1012345678", "Egyptian without 0"),
+        ("+201000000000", "Egyptian with +"),
+        ("01000000000", "Egyptian local (no prefix)"),
+        ("00201000000000", "Egyptian with 00"),
+        ("1000000000", "Egyptian without 0"),
         ("+201112345678", "Egyptian Etisalat"),
         ("+201212345678", "Egyptian Orange"),
         ("+201512345678", "Egyptian WE"),
@@ -85,14 +85,14 @@ async def test_all():
     # TEST 2: Evidence building
     # ═══════════════════════════════════════════════════
     print_header("TEST 2: _build_phone_evidence() — Evidence Object Creation")
-    info = _parse_phone("+201012345678")
+    info = _parse_phone("+201000000000")
     evidence = _build_phone_evidence(info)
     print_evidence(evidence)
 
     # ═══════════════════════════════════════════════════
     # TEST 3: Network functions — test with actual connections
     # ═══════════════════════════════════════════════════
-    phone = "+201012345678"
+    phone = "+201000000000"
     info = _parse_phone(phone)
     e164 = info.get("e164", "")
 
