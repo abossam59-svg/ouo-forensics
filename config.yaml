@@ -1,0 +1,36 @@
+# OUO-Forensics Configuration
+version: "1.0"
+
+# Concurrency
+max_concurrent_requests: 30
+request_timeout: 10
+
+# Output
+output_dir: "output/investigations"
+report_format: "html"  # html, json, both
+
+# API Keys (optional — free tier works without them)
+api_keys:
+  hibp: ""
+  leakpeek: ""
+  dehashed: ""
+  shodan: ""
+  virustotal: ""
+
+# Modules to run by default per input type
+modules:
+  email:
+    - email_forensics
+    - accounts
+    - breaches
+  phone:
+    - phone
+    - accounts
+    - breaches
+  username:
+    - accounts
+    - breaches
+  ip:
+    - network
+  name:
+    - accounts
